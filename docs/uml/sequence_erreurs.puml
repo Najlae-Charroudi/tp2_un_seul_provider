@@ -1,51 +1,21 @@
 @startuml
-title Séquence - Gestion des erreurs (providers indépendants)
-
-skinparam shadowing false
-skinparam backgroundColor #FFFFFF
-skinparam defaultFontName Arial
-skinparam ArrowColor #444444
-skinparam SequenceLifeLineBorderColor #666666
-skinparam ParticipantBackgroundColor #F8FAFC
-skinparam ParticipantBorderColor #444444
+title Séquence - Gestion d'erreur (provider Apple)
 
 actor Utilisateur as User
 participant "Navigateur\n(app.js)" as Browser
-participant "server.js" as Server
+participant "Serveur Node\n(server.js)" as Server
 participant "AppleProvider" as Apple
-participant "SpotifyProvider" as Spotify
+
+== Cas d'erreur (ex: Apple indisponible) ==
 
 User -> Browser : Ouvre la page
-activate Browser
+Browser -> Server : GET /api/apple
+Server -> Apple : getTopMusic()
+activate Apple
+Apple --> Server : Exception / throw Error
+deactivate Apple
+Server --> Browser : 500 + JSON { error }
+Browser -> Browser : catch(error)
+Browser --> User : Affiche le message d'erreur
 
-par chargements indépendants
-  Browser -> Server : GET /api/apple
-  activate Server
-  Server -> Apple : getTopMusic()
-  activate Apple
-  Apple --> Server : throw Error (fetch/HTTP/JSON)
-  deactivate Apple
-  Server --> Browser : 500 JSON {error:"Impossible de récupérer les musiques Apple"}
-  deactivate Server
-  Browser -> Browser : status.textContent = message d'erreur\n(class "error")
-  Browser --> User : Affiche l'erreur Apple
-else
-  Browser -> Server : GET /api/spotify
-  activate Server
-  Server -> Spotify : getTopMusic()
-  activate Spotify
-  Spotify --> Server : Promise résolue : 10 musiques
-  deactivate Spotify
-  Server --> Browser : 200 JSON (10 musiques)
-  deactivate Server
-  Browser -> Browser : displayMusics(...)
-  Browser --> User : Affiche le Top 10 Spotify
-end
-
-note over Browser
-  Chaque appel est dans sa propre fonction async.
-  Une erreur est capturée par try/catch dans loadProvider()
-  et n'empêche pas l'autre provider de s'afficher.
-end note
-deactivate Browser
 @enduml

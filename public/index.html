@@ -3,27 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Top 10 Musiques</title>
+  <title>Top 10 Musiques - Apple Music</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <h1>Top 10 des musiques</h1>
-    <p class="subtitle">Données récupérées depuis deux providers</p>
+    <p class="subtitle">Données récupérées depuis Apple Music</p>
 
+    <!-- Section d'affichage du provider Apple Music -->
     <section class="provider provider-apple">
       <h2>Top 10 Apple Music</h2>
+      <!-- Zone de statut : message de chargement ou d'erreur -->
       <p id="apple-status" class="status">Chargement...</p>
+      <!-- Conteneur où les cartes musiques seront ajoutées par JavaScript -->
       <div id="apple-list" class="music-list"></div>
-    </section>
-
-    <section class="provider provider-spotify">
-      <h2>Top 10 Spotify Global</h2>
-      <p id="spotify-status" class="status">Chargement...</p>
-      <div id="spotify-list" class="music-list"></div>
     </section>
   </div>
 
+  <!-- Le script app.js gère l'appel à l'API et l'affichage dynamique -->
   <script src="app.js"></script>
 </body>
 </html>
