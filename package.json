@@ -1,0 +1,9 @@
+{
+  "name": "tp2-provider",
+  "version": "1.0.0",
+  "description": "Application Top 10 musiques - Apple RSS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

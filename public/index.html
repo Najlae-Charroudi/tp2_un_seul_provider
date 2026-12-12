@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 10 Musiques</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Top 10 des musiques</h1>
+    <p class="subtitle">Données récupérées depuis deux providers</p>
+
+    <section class="provider provider-apple">
+      <h2>Top 10 Apple Music</h2>
+      <p id="apple-status" class="status">Chargement...</p>
+      <div id="apple-list" class="music-list"></div>
+    </section>
+
+    <section class="provider provider-spotify">
+      <h2>Top 10 Spotify Global</h2>
+      <p id="spotify-status" class="status">Chargement...</p>
+      <div id="spotify-list" class="music-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

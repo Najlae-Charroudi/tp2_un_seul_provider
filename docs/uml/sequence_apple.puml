@@ -1,0 +1,44 @@
+@startuml
+title Séquence - Récupération du Top 10 Apple
+
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam ArrowColor #444444
+skinparam SequenceLifeLineBorderColor #666666
+skinparam ParticipantBackgroundColor #F8FAFC
+skinparam ParticipantBorderColor #444444
+
+actor Utilisateur as User
+participant "Navigateur\n(app.js)" as Browser
+participant "server.js\n(HTTP Server)" as Server
+participant "AppleProvider\n(instance)" as Apple
+participant "API Apple RSS\n(rss.applemarketingtools.com)" as AppleAPI
+
+User -> Browser : Ouvre la page
+activate Browser
+Browser -> Browser : loadProvider("/api/apple", ...)
+Browser -> Server : GET /api/apple
+activate Server
+Server -> Server : sendProviderMusic(res, providers.apple, msg)
+
+Server -> Apple : getTopMusic()
+activate Apple
+Apple -> AppleAPI : fetch(APPLE_URL)
+activate AppleAPI
+AppleAPI --> Apple : réponse HTTP JSON (feed.results)
+deactivate AppleAPI
+
+Apple -> Apple : vérifie response.ok
+Apple -> Apple : response.json()
+Apple -> Apple : map(results -> {rank,title,artist,image,releaseDate,url})
+
+Apple --> Server : Promise résolue : tableau de 10 musiques
+deactivate Apple
+
+Server --> Browser : 200 JSON (10 musiques)
+deactivate Server
+Browser -> Browser : displayMusics(musics, "Apple Music")
+Browser --> User : Affiche le Top 10 Apple
+deactivate Browser
+@enduml

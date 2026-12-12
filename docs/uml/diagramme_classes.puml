@@ -1,0 +1,93 @@
+@startuml
+title TP2 Providers - Diagramme de classes (code refactorisé)
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam ArrowColor #444444
+skinparam ClassBorderColor #444444
+skinparam ClassBackgroundColor #F8FAFC
+skinparam ClassHeaderBackgroundColor #E8EEF7
+skinparam NoteBackgroundColor #FFFBEA
+skinparam NoteBorderColor #C9B458
+
+package "providers" {
+  abstract class MusicProvider {
+    +name : String
+    +constructor(name : String)
+    +getTopMusic() : Promise<Array<Object>>
+  }
+
+  class AppleProvider {
+    +url : String
+    +constructor()
+    +getTopMusic() : Promise<Array<Object>>
+  }
+
+  class SpotifyProvider {
+    +playlistUrl : String
+    +constructor()
+    +getTopMusic() : Promise<Array<Object>>
+  }
+
+  class "Music (objet retourné)" as Music <<data object>> {
+    +rank : Number
+    +title : String
+    +artist : String
+    +image : String
+    +url : String
+    +releaseDate : String <<optionnel, Apple>>
+  }
+}
+
+package "serveur (Node.js)" {
+  class "server.js" as Server <<module>> {
+    -PORT : Number = 3000
+    -providers : Object
+    -serveStaticFile(res, filePath) : void
+    -sendProviderMusic(res, provider, errorMessage) : Promise<void>
+    +http.Server handler(req, res)
+  }
+}
+
+package "frontend (public)" {
+  class "app.js" as App <<script>> {
+    +displayMusics(musics : Array<Object>, listElement : Element, providerName : String) : void
+    +loadProvider(apiUrl : String, listId : String, statusId : String, providerName : String) : Promise<void>
+  }
+}
+
+MusicProvider <|-- AppleProvider
+MusicProvider <|-- SpotifyProvider
+Server --> "1" AppleProvider : instancie (providers.apple)
+Server --> "1" SpotifyProvider : instancie (providers.spotify)
+Server ..> MusicProvider : utilise (getTopMusic)
+AppleProvider ..> "10" Music : retourne
+SpotifyProvider ..> "10" Music : retourne
+App ..> Server : GET /api/apple\nGET /api/spotify
+
+note right of MusicProvider
+  Classe abstraite (JS) :
+  - new.target === MusicProvider => erreur
+  - getTopMusic() lève une erreur
+    si non redéfinie
+end note
+
+note bottom of Server
+  Routes :
+  GET /api/apple  -> providers.apple.getTopMusic()
+  GET /api/spotify -> providers.spotify.getTopMusic()
+  sinon fichiers statiques (public/)
+end note
+
+legend right
+  |= Symbole UML |= Signification |
+  | A <|-- B | Héritage (B hérite de A) |
+  | A --> B | Association/utilisation (A possède/appelle B) |
+  | A ..> B | Dépendance |
+  | <<abstract>> | Classe abstraite |
+  | <<module>> / <<script>> | Fichier JS |
+end legend
+@enduml

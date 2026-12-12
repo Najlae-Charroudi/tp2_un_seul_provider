@@ -1,0 +1,124 @@
+/* Style simple pour l'application */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-top: 0;
+}
+
+.provider {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.provider h2 {
+  margin-top: 0;
+}
+
+.provider-apple h2,
+.provider-apple .rank {
+  color: #d6002a;
+}
+
+.provider-spotify h2,
+.provider-spotify .rank {
+  color: #1db954;
+}
+
+.status {
+  color: #666;
+}
+
+.music-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.music-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+.rank {
+  font-size: 20px;
+  font-weight: bold;
+  width: 30px;
+  text-align: center;
+}
+
+.music-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.music-info {
+  min-width: 0;
+}
+
+.music-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+}
+
+.music-info p {
+  margin: 3px 0;
+  color: #555;
+}
+
+.music-info a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.music-info a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: #b00020;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .music-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rank {
+    width: auto;
+  }
+}
